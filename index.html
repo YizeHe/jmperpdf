@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>正在跳转</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #ffffff;
+            font-family: system-ui, sans-serif;
+        }
+        .container {
+            display: none;
+            width: 100vw;
+            height: 100vh;
+            align-items: center;
+            justify-content: center;
+        }
+        a {
+            font-size: 18px;
+            color: #0066cc;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="https://pdfapple.tanstudio.me" target="_self">跳转失败，请点击此处手动前往</a>
+    </div>
+
+    <script>
+        const targetUrl = "https://pdfapple.tanstudio.me";
+        // 立即尝试跳转
+        window.location.href = targetUrl;
+
+        // 5秒后未完成跳转，则显示手动链接
+        setTimeout(() => {
+            document.querySelector('.container').style.display = 'flex';
+        }, 5000);
+    </script>
+</body>
+</html>
